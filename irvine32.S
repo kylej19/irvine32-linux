@@ -197,7 +197,7 @@ ReadString:
 # WriteDec - pushl unsigned long, no return
 #----------------------------	
 
-	.globl WriteDec
+0x080491ec <+70>: 	.globl WriteDec
 WriteDec:
 	pushl %ebp
 	movl %esp,%ebp
