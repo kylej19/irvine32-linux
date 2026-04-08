@@ -22,7 +22,7 @@
 
 .section .data
 
-_nl_str:	
+_newline:	
 	.byte 0x0a
 
 .section .text
@@ -32,7 +32,7 @@ _nl_str:
 write_nl:	
 	movq $SYS_WRITE,%rax
 	movq $STDOUT,%rdi
-	leaq _nl_str(%rip),%rsi
+	leaq _newline(%rip),%rsi
 	movq $0x1,%rdx
 	syscall
 	ret
@@ -85,6 +85,7 @@ loop_wr:
 	leaq (%rsp),%rsi
 	movq %r8,%rdx
 	syscall
+	
 	addq %r8,%rsp	
 	ret
 

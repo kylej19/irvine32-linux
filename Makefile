@@ -1,12 +1,12 @@
 CC      = gcc
-ASFLAGS = -m32 -g -c
-LDFLAGS = -m32 -no-pie -g
+ASFLAGS = -g -c
+LDFLAGS = -no-pie -g
 
-LIB_SRC = irvine32.S
-LIB_OBJ = irvine32.o
+LIB_SRC = irvine64.s
+LIB_OBJ = irvine64.o
 
 TARGET  = program
-SRC     = $(TARGET).S
+SRC     = $(TARGET).s
 OBJ     = $(TARGET).o
 
 all: $(TARGET)

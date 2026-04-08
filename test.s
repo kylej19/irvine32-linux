@@ -10,5 +10,6 @@ main:
 	movq %rax,%rdi
 
 	call write_char
+	call write_nl
 	ret
 	
