@@ -69,23 +69,24 @@ read_char:
 	.globl write_dec
 write_dec:
 	movq %rdi,%rax
-	movq $0xa,%rcx
-	xorq %r8,%r8
+	movq $0xa,%rcx			# divide our number by 10 (decimal)
+	xorq %r8,%r8			# use r8 as counter
 loop_wr:
-	xorq %rdx,%rdx
-	divq %rcx
-	addq $0x30,%rdx
-	pushq %rdx
-	incq %r8
-	testq %rax,%rax
+	xorq %rdx,%rdx			# edx will hold the remainder
+	divq %rcx				# eax / ecx
+	addb $0x30,%dl			# ascii codes for numbers are 0x30 + num
+	decq %rsp
+	movb %dl,(%rsp)
+	incq %r8				# increase the counter
+	testq %rax,%rax			# set the flags based on our dividend
 	jnz loop_wr
 	
-	movq $SYS_WRITE,%rax
+	movq $SYS_WRITE,%rax	
 	movq $STDOUT,%rdi
 	leaq (%rsp),%rsi
 	movq %r8,%rdx
 	syscall
-	
+
 	addq %r8,%rsp	
 	ret
 
